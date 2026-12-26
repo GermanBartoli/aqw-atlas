@@ -30,7 +30,8 @@ const vencida = () => respuesta({ error: "Ingresá con tu clave de Atlas." }, 40
 
 async function atender(req: Request, env: Env): Promise<Response> {
   const { pathname, origin } = new URL(req.url);
-  const lectura = pathname === "/api/diario" && req.method === "GET";
+  const inicio = pathname === "/api/sesion" && req.method === "GET";
+  const lectura = inicio || (pathname === "/api/diario" && req.method === "GET");
   if (
     !lectura &&
     (req.method !== "POST" ||
@@ -81,6 +82,7 @@ async function atender(req: Request, env: Env): Promise<Response> {
     ?.split(/;\s*/)
     .find((c) => c.startsWith(cookie + "="))
     ?.split("=")[1];
+  if (inicio && !sesion) return respuesta(null);
   if (!sesion || !/^[a-f0-9]{32}\.[a-f0-9]{64}$/.test(sesion)) return vencida();
   const [id, token] = sesion.split(".");
   if (!lectura && datos.cuenta !== id)
@@ -116,7 +118,7 @@ async function atender(req: Request, env: Env): Promise<Response> {
   }
   if (!lectura && pathname !== "/api/sincronizar") return error("Ruta desconocida.", 404);
   const estado = await diario.leer(sello);
-  if (!estado) return vencida();
+  if (!estado) return inicio ? respuesta(null, 200, "") : vencida();
   if (!lectura) {
     const perfil = await sincronizar(estado.perfil.nombre);
     if (!perfil || perfil.id !== estado.perfil.id)

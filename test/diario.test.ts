@@ -56,6 +56,10 @@ it("revoca las otras sesiones y la clave anterior", async () => {
 
 it("exige sesión y origen propio en las rutas privadas", async () => {
   const pedir = exports.default.fetch.bind(exports.default);
+  const invitado = await pedir("https://example.com/api/sesion");
+  expect(invitado.status).toBe(200);
+  expect(await invitado.json()).toBeNull();
+  expect(invitado.headers.get("Cache-Control")).toContain("no-store");
   const r = await pedir("https://example.com/api/diario");
   expect(r.status).toBe(401);
   expect(r.headers.get("Cache-Control")).toContain("no-store");

@@ -100,8 +100,8 @@ const recordar = (i) =>
 const alternar = (lista, id) =>
   lista.includes(id) ? lista.filter((x) => x !== id) : [id, ...lista];
 
-async function cargar() {
-  const d = await api("diario");
+async function cargar(datos) {
+  const d = datos === undefined ? await api("diario") : datos;
   perfil = d?.perfil;
   revision = d?.revision;
   cuenta = d?.cuenta;
@@ -608,14 +608,14 @@ window.addEventListener("hashchange", () => {
   if (catalogo) navegar();
 });
 try {
-  catalogo = completarCatalogo(
-    ...(await Promise.all(
-      ["insignias", "historias", "aventuras"].map((x) =>
-        fetch("/" + x + ".json").then((r) => r.json()),
-      ),
-    )),
-  );
-  await cargar();
+  const [diario, ...listas] = await Promise.all([
+    api("sesion"),
+    ...["insignias", "historias", "aventuras"].map((x) =>
+      fetch("/" + x + ".json").then((r) => r.json()),
+    ),
+  ]);
+  catalogo = completarCatalogo(...listas);
+  await cargar(diario);
   navegar();
 } catch {
   main.innerHTML = '<p>No pudimos abrir el diario. <a href="/">Volver a intentar</a></p>';
