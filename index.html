@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AQW Atlas · Diario de AdventureQuest Worlds</title>
+    <meta
+      name="description"
+      content="Sincronizá el perfil público de AQWorlds con tu diario privado de insignias, misiones, objetos e historias de Lore."
+    />
+    <meta name="theme-color" content="#100f17" />
+    <meta property="og:image" content="https://aqw-atlas.bartoligerman497.workers.dev/lore.png" />
+    <link rel="icon" href="/atlas.svg" />
+    <link rel="preload" href="/lore.png" as="image" />
+    <link rel="stylesheet" href="/web/estilo.css" />
+    <script type="module" src="/web/app.js"></script>
+  </head>
+  <body>
+    <a href="#principal" class="salto">Ir al contenido</a>
+    <header>
+      <div class="ancho cabecera">
+        <a href="#inicio" class="marca"
+          ><img src="/atlas.svg" alt="" width="40" height="44" /><span>AQW <b>Atlas</b></span></a
+        >
+        <nav aria-label="Secciones"></nav>
+        <div id="sesion"></div>
+      </div>
+    </header>
+    <main class="ancho" id="principal" tabindex="-1">
+      <p class="cargando">Abriendo tu diario…</p>
+    </main>
+    <footer class="ancho">
+      <span>Proyecto de fans independiente de Artix Entertainment.</span>
+      <div>
+        <a href="https://aqwwiki.wikidot.com/character-page-badges" target="_blank" rel="noopener"
+          >AQW Wiki</a
+        >
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener"
+          >CC BY-SA 3.0</a
+        >
+        <a href="https://github.com/GermanBartoli/aqw-atlas" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+      </div>
+    </footer>
+    <dialog aria-labelledby="titulo-dialogo"></dialog>
+    <div role="status" id="aviso"></div>
+  </body>
+</html>

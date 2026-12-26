@@ -1,0 +1,27 @@
+{
+  "name": "aqw-atlas",
+  "version": "1.0.0",
+  "description": "Diario privado de insignias, farmeo e historias de AdventureQuest Worlds",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "cf dev",
+    "test": "vp test run",
+    "build": "pnpm run typecheck && cf build",
+    "deploy": "cf deploy",
+    "typecheck": "cf workers types && tsc --noEmit --runExternalCode"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "@cloudflare/vitest-plugin": "^1.8.3",
+    "cf": "^1.4.0",
+    "typescript": "^7.0.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vite-plus": "1.10.0",
+    "vitest": "5.1.2"
+  }
+}
