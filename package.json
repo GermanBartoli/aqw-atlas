@@ -1,6 +1,6 @@
 {
   "name": "aqw-atlas",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Diario privado de insignias, farmeo e historias de AdventureQuest Worlds",
   "private": true,
   "type": "module",
