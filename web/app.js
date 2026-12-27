@@ -31,11 +31,20 @@ const $ = (selector) => document.querySelector(selector);
 const modal = $("dialog"),
   main = $("main");
 let perfil, revision, cuenta, clave, activos, catalogo, logros, objetos, actual, pagina, timer;
+const tamanoLote = 120;
+const cargaAlBajar = new IntersectionObserver(
+  (entradas) => {
+    for (const { target, isIntersecting } of entradas) {
+      if (isIntersecting && target.isConnected && !target.hidden) target.click();
+    }
+  },
+  { rootMargin: "0px 0px 900px" },
+);
 let p = vacio(),
   filtro = "",
   busqueda = "",
   estadoFiltro = "",
-  limite = 40,
+  limite = tamanoLote,
   ocupado = false;
 
 async function api(accion, datos) {
@@ -69,8 +78,8 @@ function abrir(html, fijo = false) {
       : '<button class="cerrar icono" data-accion="cerrar" aria-label="Cerrar">' +
         ic("cruz") +
         "</button>") + html;
+  modal.setAttribute("closedby", fijo ? "none" : "any");
   if (!modal.open) modal.showModal();
-  modal.dataset.fijo = String(fijo);
   modal.scrollTop = 0;
 }
 function error(err) {
@@ -290,17 +299,25 @@ function resultados() {
         Number(a.tipo === "Retirada") - Number(b.tipo === "Retirada") ||
         Number(p.fijados.includes(b.id)) - Number(p.fijados.includes(a.id)),
     );
-  let grupo = "";
-  $("#resultados").innerHTML =
-    lista
-      .slice(0, limite)
-      .map((i) => {
-        const corte = pagina === "historias" && grupo !== i.grupo;
-        grupo = i.grupo;
-        return (corte ? `<h3 class="capitulo">${e(grupo)}</h3>` : "") + fila(i, estado, p);
-      })
-      .join("") || '<p class="vacio">No hay objetivos con estos filtros.</p>';
-  $("#mas").hidden = lista.length <= limite;
+  const contenedor = $("#resultados");
+  const mas = $("#mas");
+  const pintar = (i, indice) => {
+    const corte = pagina === "historias" && lista[indice - 1]?.grupo !== i.grupo;
+    return (corte ? `<h3 class="capitulo">${e(i.grupo)}</h3>` : "") + fila(i, estado, p);
+  };
+  cargaAlBajar.disconnect();
+  contenedor.innerHTML = lista.slice(0, limite).map(pintar).join("") ||
+    '<p class="vacio">No hay objetivos con estos filtros.</p>';
+  mas.hidden = lista.length <= limite;
+  mas.onclick = () => {
+    const inicio = limite;
+    limite += tamanoLote;
+    const nuevas = lista.slice(inicio, limite).map((i, n) => pintar(i, inicio + n));
+    contenedor.insertAdjacentHTML("beforeend", nuevas.join(""));
+    mas.hidden = lista.length <= limite;
+    if (mas.hidden) cargaAlBajar.disconnect();
+  };
+  if (!mas.hidden) cargaAlBajar.observe(mas);
 }
 function listado() {
   const esFarm = pagina === "farm",
@@ -325,10 +342,11 @@ function listado() {
   <div class="filtros"><label class="buscar">${ic("buscar")}<input id="buscar" aria-label="Buscar" placeholder="Buscar por nombre o misión" value="${e(busqueda)}"></label>
   ${selector("grupo", "Todas las categorías", opciones, filtro)}${selector("estado", "Todos los estados", ["Pendientes", "Completados", "Fijados", "Retiradas", "Archivados"], estadoFiltro)}</div>
   <div class="linea"><p id="conteo"></p>${boton("limpiar", "Limpiar filtros", "", "enlace")}</div>
-  <div class="lista" id="resultados"></div><button class="secundario" id="mas" data-accion="mas">Mostrar más</button>`;
+  <div class="lista" id="resultados"></div><button class="secundario" id="mas">Mostrar más</button>`;
   resultados();
 }
 function render() {
+  cargaAlBajar.disconnect();
   cabecera();
   if (pagina === "inicio") inicio();
   else listado();
@@ -339,12 +357,9 @@ function navegar() {
     pagina === "insignias" ? "Battle" : pagina === "farm" && p.farm.length ? "Mis objetivos" : "";
   busqueda = "";
   estadoFiltro = "";
-  limite = esTodo() ? 120 : 40;
+  limite = tamanoLote;
   render();
   window.scrollTo(0, 0);
-}
-function esTodo() {
-  return pagina === "historias" || filtro === "Battle";
 }
 function mostrar(i) {
   actual = i;
@@ -376,13 +391,9 @@ async function accion(a, id) {
   }
   if (a === "entrar") return ingresar();
   if (a === "detalle") return mostrar(i);
-  if (a === "mas") {
-    limite += 60;
-    resultados();
-    return;
-  }
   if (a === "limpiar") {
     filtro = estadoFiltro = busqueda = "";
+    limite = tamanoLote;
     listado();
     return;
   }
@@ -584,13 +595,14 @@ document.addEventListener("change", (ev) => {
   if (el.id === "grupo" || el.id === "estado") {
     filtro = $("#grupo").value;
     estadoFiltro = $("#estado").value;
-    limite = esTodo() ? 120 : 40;
+    limite = tamanoLote;
     resultados();
   }
 });
 document.addEventListener("input", (ev) => {
   if (ev.target.id === "buscar") {
     busqueda = ev.target.value;
+    limite = tamanoLote;
     resultados();
   }
 });
@@ -601,9 +613,23 @@ document.addEventListener(
   },
   true,
 );
-modal.addEventListener("cancel", (ev) => {
-  if (modal.dataset.fijo === "true") ev.preventDefault();
-});
+// Compatibilidad con navegadores que aún no implementan el cierre exterior de <dialog>.
+if (!("closedBy" in modal)) {
+  let inicioFuera = false;
+  const fuera = (ev) => {
+    if (ev.target !== modal || modal.getAttribute("closedby") !== "any") return false;
+    const { left, right, top, bottom } = modal.getBoundingClientRect();
+    return ev.clientX < left || ev.clientX > right || ev.clientY < top || ev.clientY > bottom;
+  };
+  modal.addEventListener("pointerdown", (ev) => { inicioFuera = fuera(ev); });
+  modal.addEventListener("click", (ev) => {
+    if (inicioFuera && fuera(ev)) modal.close();
+    inicioFuera = false;
+  });
+  modal.addEventListener("cancel", (ev) => {
+    if (modal.getAttribute("closedby") === "none") ev.preventDefault();
+  });
+}
 window.addEventListener("hashchange", () => {
   if (catalogo) navegar();
 });
