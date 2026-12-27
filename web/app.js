@@ -8,6 +8,7 @@ import {
   vacio,
 } from "./progreso.js";
 import { icono as ic } from "./iconos.js";
+import { crearCalendario } from "./calendario.js";
 import {
   bienvenida,
   boton,
@@ -104,6 +105,7 @@ function descargar(nombre, texto, tipo = "text/plain") {
 const estado = (i) => estadoDe(i, p, logros, objetos);
 const cantidad = (lista) => lista.filter((i) => estado(i).listo).length;
 const porId = (id) => activos.find((i) => i.id === id);
+const calendario = crearCalendario(porId, estado);
 const recordar = (i) =>
   (p.recientes = [i.id, ...p.recientes.filter((x) => x !== i.id)].slice(0, 40));
 const alternar = (lista, id) =>
@@ -349,6 +351,7 @@ function render() {
   cargaAlBajar.disconnect();
   cabecera();
   if (pagina === "inicio") inicio();
+  else if (pagina === "calendario") calendario(main);
   else listado();
 }
 function navegar() {

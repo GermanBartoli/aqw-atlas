@@ -1,4 +1,6 @@
 const lineas = {
+  calendario:
+    "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M8 3v4m8-4v4M3 10h18M8 15h.1m3.9 0h.1m3.9 0h.1",
   inicio: "M3 10 12 3l9 7v11h-6v-7H9v7H3z",
   medalla: "M8 13 6 22l6-3 6 3-2-9 M12 2a6.5 6.5 0 1 0 .01 0 M10 8l1.4 1.4L14 6.8",
   espada:

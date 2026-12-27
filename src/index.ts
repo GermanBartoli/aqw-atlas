@@ -1,4 +1,5 @@
 import { exports } from "cloudflare:workers";
+import { calendario } from "./calendario";
 import { vigencia } from "./diario";
 import { leerLimitado, sincronizar } from "./perfil";
 export { Diario } from "./diario";
@@ -131,7 +132,10 @@ async function atender(req: Request, env: Env): Promise<Response> {
 }
 
 export default {
-  async fetch(req, env): Promise<Response> {
+  async fetch(req, env, ctx): Promise<Response> {
+    if (req.method === "GET" && new URL(req.url).pathname === "/api/calendario") {
+      return calendario(req, ctx);
+    }
     try {
       return await atender(req, env);
     } catch (err) {

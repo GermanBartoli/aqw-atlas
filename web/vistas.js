@@ -17,6 +17,7 @@ export const secciones = {
   insignias: ["Insignias", "medalla"],
   farm: ["Farmeo", "bolsa"],
   historias: ["Historias", "libro"],
+  calendario: ["Calendario", "calendario"],
 };
 export const titulo = (s, extra = "") =>
   `<div class="linea"><h2 id="titulo-dialogo">${e(s)}</h2>${extra}</div>`;

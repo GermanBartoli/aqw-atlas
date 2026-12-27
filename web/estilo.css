@@ -135,7 +135,7 @@ footer {
   color: var(--oro);
 }
 nav {
-  gap: clamp(17px, 3vw, 42px);
+  gap: clamp(16px, 2vw, 30px);
   align-self: stretch;
 }
 nav a {
@@ -708,7 +708,7 @@ dialog .pie {
   max-width: 95vw;
   z-index: 3;
 }
-@media (max-width: 900px) {
+@media (max-width: 1090px) {
   .cabecera {
     flex-wrap: wrap;
     gap: 4px;
@@ -720,6 +720,8 @@ dialog .pie {
     justify-content: center;
     height: 54px;
   }
+}
+@media (max-width: 900px) {
   .doble {
     grid-template-columns: 1fr;
   }
@@ -762,7 +764,7 @@ dialog .pie {
     gap: 0;
   }
   nav a {
-    font-size: 12px;
+    font-size: clamp(10px, 3vw, 12px);
     flex-direction: column;
     gap: 3px;
     padding: 8px 3px;

@@ -1,6 +1,6 @@
 # AQW Atlas
 
-[**Abrir AQW Atlas**](https://aqw-atlas.bartoligerman497.workers.dev/) · [Insignias](https://aqw-atlas.bartoligerman497.workers.dev/#insignias) · [Historias](https://aqw-atlas.bartoligerman497.workers.dev/#historias) · [Reportar un problema](https://github.com/GermanBartoli/aqw-atlas/issues)
+[**Abrir AQW Atlas**](https://aqw-atlas.bartoligerman497.workers.dev/) · [Insignias](https://aqw-atlas.bartoligerman497.workers.dev/#insignias) · [Historias](https://aqw-atlas.bartoligerman497.workers.dev/#historias) · [Calendario](https://aqw-atlas.bartoligerman497.workers.dev/#calendario) · [Reportar un problema](https://github.com/GermanBartoli/aqw-atlas/issues)
 
 ![Caballero frente a un castillo de Lore al atardecer](public/lore.png)
 
@@ -18,14 +18,23 @@ Por ejemplo, [Zorbak Punter](https://aqwwiki.wikidot.com/charpage:407) se consig
 
 ## Qué se puede seguir
 
-| Sección | Contenido de la primera edición |
+| Sección | Contenido |
 | --- | --- |
 | Insignias | 801 fichas de siete categorías. Las 87 de Battle incluyen el estado de disponibilidad según la wiki y las fechas de las pruebas PTR. |
 | Farmeo | Objetivos propios con enlace, pasos, notas, cantidades, favoritos y archivo. Incluye 60 aventuras del Book of Lore. |
 | Historias | 53 capítulos, incluido el tutorial, agrupados por saga. Podés completarlos juntos y volver a abrir cada uno. |
+| Calendario | Agenda oficial de Artix, filtros por día y tipo, temporadas anuales y accesos al progreso del diario. |
 | Inicio | Primero aparecen los favoritos, después lo que estuviste haciendo y las sugerencias. Se omiten objetivos completados, archivados y retirados. |
 
 Los pasos y las historias se registran manualmente. El perfil público no indica el estado interno de cada misión, el contenido completo del banco ni el calendario de eventos. Algunas fichas tienen un recorrido detallado y otras enlazan los requisitos de la wiki. Las coincidencias automáticas se distinguen con **En perfil**.
+
+### Calendario de eventos
+
+En la [agenda mensual](https://aqw-atlas.bartoligerman497.workers.dev/#calendario) elegí un día para ver sus anuncios. Podés filtrar por eventos, bonos y actualizaciones. **Hoy** vuelve al mes en curso y muestra lo que queda del mes. **Ver mes** incluye los días anteriores. Cada anuncio abre la publicación original en [Artix](https://www.artix.com/calendar/).
+
+**Eventos anuales** reúne las temporadas habituales según [AQW Wiki](https://aqwwiki.wikidot.com/events). Elegí un mes para consultar las fechas publicadas o abrí una insignia o historia para revisar tu avance. El próximo viernes 13 se calcula a partir de la fecha de tu dispositivo. La apertura del evento y sus recompensas dependen del anuncio de Artix.
+
+El Worker conserva los días tal como los publica Artix, sin convertirlos a otra zona horaria. Cuando se consulta la agenda, reutiliza la lectura de la última hora. Si la fuente falla y todavía hay una copia en caché, muestra la fecha de esa copia. La guía anual se puede abrir aunque la agenda no esté disponible.
 
 ### Traé tus favoritos
 
@@ -72,6 +81,7 @@ pnpm run build
 | [src/index.ts](src/index.ts) | API, autenticación, límites de solicitudes y comprobación de origen. |
 | [src/diario.ts](src/diario.ts) | Persistencia por cuenta, sesiones, rotación de claves y control de versiones. |
 | [src/perfil.ts](src/perfil.ts) | Lectura limitada de las respuestas públicas de AQW. |
+| [src/calendario.ts](src/calendario.ts) | Consulta y caché de los anuncios públicos de Artix, independientes de las cuentas. |
 | [test](test) | Pruebas de integración en el entorno de Workers y de las reglas del diario. |
 | [scripts/catalogo.mjs](scripts/catalogo.mjs) | Actualización de los catálogos a partir de la wiki. |
 
